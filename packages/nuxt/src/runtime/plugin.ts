@@ -1,18 +1,20 @@
-import { useToast, useModal, TailvueModal, TailvueToast, ModalBase, PushButton } from 'tailvue'
-// @ts-ignore: resolved with nuxt
 import { defineNuxtPlugin } from '#app'
+import { useToast, useModal, ModalBase, PushButton } from 'tailvue'
+import type { TailvueModal, TailvueToast } from 'tailvue'
 
-export default defineNuxtPlugin((nuxtApp: any) => {
-  nuxtApp.provide('toast', useToast())
-  nuxtApp.provide('modal', useModal())
+function clientOnly (): never {
+  throw new Error('Tailvue toast and modal services can only be used in the browser.')
+}
+
+export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.component('PushButton', PushButton)
   nuxtApp.vueApp.component('ModalBase', ModalBase)
-})
 
-// @ts-ignore: resolved with nuxt
-declare module '#app' {
-  interface NuxtApp {
-    $toast: TailvueToast
-    $modal: TailvueModal
+  const toast: TailvueToast = import.meta.client ? useToast() : {
+    show: clientOnly, success: clientOnly, info: clientOnly,
+    danger: clientOnly, warning: clientOnly, denied: clientOnly,
   }
-}
+  const modal: TailvueModal = import.meta.client ? useModal() : { show: clientOnly }
+
+  return { provide: { toast, modal } }
+})

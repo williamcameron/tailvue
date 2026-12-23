@@ -65,21 +65,49 @@ $modal.show({
 
 ## Installation
 
-### NuxtJS v3
+### Nuxt 4
+
+The Nuxt module supports Nuxt 4.7.1 and later in the 4.x series, Vue 3.5+, and Tailvue 1.x. Nuxt 3 is not supported by this version. Use Node.js 22.22.3+, 24.15.0+, or 26+ (within the respective supported major versions).
+
+Install both the module and Tailvue:
+
 ```bash
-yarn add --dev @tailvue/nuxt
+pnpm add tailvue @tailvue/nuxt
 ```
 
-* Add this to your `nuxt.config.ts`
+Add the module to `nuxt.config.ts`:
+
 ```ts
-modules: [
-    // ...
-    '@tailvue/nuxt',
-],
+export default defineNuxtConfig({
+  modules: ['@tailvue/nuxt'],
+})
 ```
 
-> **Note**
-> If you are using Nuxt 2 you may need to put this in of the `buildModules` array
+The module registers `PushButton` and `ModalBase` globally and provides `$toast` and `$modal` via `useNuxtApp()`:
+
+```vue
+<script setup lang="ts">
+const { $toast, $modal } = useNuxtApp()
+</script>
+
+<template>
+  <PushButton @click="$toast.success('Saved')">Save</PushButton>
+  <PushButton @click="$modal.show({ title: 'Hello' })">Open modal</PushButton>
+</template>
+```
+
+Call toast and modal methods in the browser, for example in an event handler or `onMounted`. They require the DOM and throw a descriptive error if called during server rendering.
+
+Tailvue uses utility classes, so configure your CSS framework to scan the installed `tailvue/dist/tailvue.es.js` file. With Tailwind CSS 4, add an `@source` directive to your CSS, using a path relative to that CSS file:
+
+```css
+@import "tailwindcss";
+@source "../../node_modules/tailvue/dist/tailvue.es.js";
+```
+
+For example, this path works for a CSS file in `app/assets/` when `node_modules` is at the project root. See the [Nuxt playground](packages/nuxt/playground) for a complete working configuration.
+
+To develop and test the module in this repository, install with `pnpm install`, build the library with `pnpm build`, and run `pnpm --filter @tailvue/nuxt test` and `pnpm --filter @tailvue/nuxt typecheck`. The browser tests require a Playwright Chromium installation (`pnpm --filter @tailvue/nuxt exec playwright-core install chromium`); alternatively set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to an installed Chromium-compatible browser.
 
 ### Vue3
 ```bash

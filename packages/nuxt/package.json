@@ -2,19 +2,11 @@
   "name": "@tailvue/nuxt",
   "version": "1.0.0",
   "description": "Nuxt module for tailvue",
-  "private": false,
   "keywords": [
     "tailvue",
-    "vue3",
-    "vue-3",
     "vue",
-    "vue-plugin",
-    "tailwindcss",
-    "unocss",
-    "windicss",
-    "nuxt-module",
     "nuxt",
-    "nuxt3"
+    "nuxt-module"
   ],
   "homepage": "https://github.com/fumeapp/tailvue#readme",
   "bugs": {
@@ -27,39 +19,47 @@
   },
   "license": "MIT",
   "author": "Kevin Olson <acidjazz@gmail.com>",
+  "type": "module",
+  "engines": { "node": "^22.22.3 || ^24.15.0 || >=26.0.0" },
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": "./dist/module.mjs",
-      "require": "./dist/module.cjs"
+      "types": "./dist/module.d.mts",
+      "import": "./dist/module.mjs"
     }
   },
-  "main": "./dist/module.cjs",
-  "module": "./dist/module.mjs",
-  "types": "./dist/runtime/plugin.d.ts",
+  "main": "./dist/module.mjs",
+  "types": "./dist/module.d.mts",
   "files": [
     "dist"
   ],
   "scripts": {
-    "prepack": "nuxt-module-build",
-    "dev": "nuxi dev playground",
-    "dev:build": "nuxi build playground",
-    "dev:prepare": "nuxt-module-build --stub && nuxi prepare playground"
+    "prepack": "nuxt-module-build build",
+    "dev": "nuxt dev playground",
+    "dev:build": "nuxt build playground",
+    "dev:prepare": "nuxt-module-build build && nuxt prepare playground",
+    "typecheck": "nuxt typecheck playground",
+    "test": "nuxt-module-build build && vitest run"
   },
   "dependencies": {
-    "@nuxt/kit": "npm:@nuxt/kit-edge@latest",
-    "pathe": "^0.2.0",
-    "tailvue": "^0.1.30"
+    "@nuxt/kit": "^4.7.1",
+    "@nuxt/schema": "^4.7.1"
   },
   "peerDependencies": {
-    "tailvue": "workspace:*"
+    "nuxt": "^4.7.1",
+    "tailvue": "^1.0.0"
   },
   "devDependencies": {
-    "@nuxt/module-builder": "latest",
-    "@nuxtjs/eslint-config-typescript": "latest",
-    "eslint": "latest",
-    "nuxt3": "latest",
-    "unbuild": "^0.6.7"
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/test-utils": "^4.5.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "nuxt": "^4.7.1",
+    "playwright-core": "^1.66.1",
+    "tailvue": "workspace:*",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4"
   },
   "publishConfig": {
     "access": "public"
